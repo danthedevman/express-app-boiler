@@ -1,0 +1,33 @@
+<h2 class="mb-3">Invite your team</h2>
+<p class="text-muted">You can always invite more later. Invalid, duplicate, self, and existing workspace emails are automatically skipped.</p>
+
+<form method="post" action="/w/<%= currentPublicId %>/wizard/invite" class="needs-validation" novalidate>
+  <%- include('../partials/csrf') %>
+
+  <div class="form-floating mb-3">
+    <textarea
+      class="form-control"
+      id="inviteEmails"
+      name="emails"
+      placeholder="alice@example.com, bob@example.com"
+      style="height: 120px;"
+      data-validate="csv-emails"
+      data-required-when="send"></textarea>
+    <label for="inviteEmails">Emails (comma-separated)</label>
+    <div class="invalid-feedback">Enter at least one valid email, or click Skip.</div>
+  </div>
+
+  <div class="form-floating mb-4">
+    <select class="form-select" id="inviteRole" name="role" required>
+      <option value="member" selected>Member</option>
+      <option value="admin">Admin</option>
+    </select>
+    <label for="inviteRole">Default role</label>
+    <div class="invalid-feedback">Please select a role.</div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" type="submit" data-action="send">Send Invites</button>
+    <a class="btn btn-outline-secondary" href="/w/<%= currentPublicId %>/" type="button">Skip for now</a>
+  </div>
+</form>

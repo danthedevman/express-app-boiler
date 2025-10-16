@@ -1,0 +1,26 @@
+<div class="card shadow-sm">
+  <div class="card-body p-4">
+    <h2 class="mb-4 text-center">Choose a new password</h2>
+    <form method="post" action="/reset/<%= token %>" class="needs-validation" novalidate>
+      <%- include('../partials/csrf') %>
+
+      <div class="form-floating mb-3">
+        <input type="password" class="form-control" id="newPassword" name="password" placeholder="New password" required minlength="8">
+        <label for="newPassword">New password</label>
+        <div class="invalid-feedback">Min 8 characters.</div>
+      </div>
+
+      <div class="form-floating mb-4">
+        <input type="password" class="form-control" id="newConfirm" name="confirm" placeholder="Confirm password" required minlength="8">
+        <label for="newConfirm">Confirm password</label>
+        <div class="invalid-feedback">Passwords must match.</div>
+      </div>
+
+      <button class="btn btn-primary w-100" type="submit">Update password</button>
+    </form>
+
+    <div class="text-center mt-3">
+      <small><a href="/login">Back to sign in</a></small>
+    </div>
+  </div>
+</div>

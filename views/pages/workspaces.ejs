@@ -1,0 +1,19 @@
+<h2 class="mb-4 d-flex align-items-center justify-content-between">
+  <span>Your Workspaces</span>
+  <a class="btn btn-primary" href="/wizard/workspace">Add Workspace</a>
+</h2>
+
+<% if (Array.isArray(memberships) && memberships.length) { %>
+  <div class="list-group">
+    <% memberships.forEach(m => { %>
+      <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center"
+         href="/w/<%= m.publicId %>/">
+        <span class="fw-semibold"><%= m.name %></span>
+        <% if (m.role === 'admin') { %><span class="badge text-bg-secondary">Admin</span><% } %>
+      </a>
+    <% }) %>
+  </div>
+<% } else { %>
+  <div class="alert alert-warning">You don’t belong to any workspaces yet.</div>
+  <a href="/wizard/workspace" class="btn btn-primary">Create one now</a>
+<% } %>

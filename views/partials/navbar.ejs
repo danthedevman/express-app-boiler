@@ -1,0 +1,78 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="<%= (typeof currentPublicId !== 'undefined' && currentPublicId) ? ('/w/' + currentPublicId + '/') : '/workspaces' %>">MyApp</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <% if (typeof user !== 'undefined' && user) { %>
+          <li class="nav-item dropdown">
+            <a style="max-width:180px;" class="btn btn-outline-secondary text-truncate dropdown-toggle"
+               href="#" id="wsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <%= (typeof currentWorkspaceName !== 'undefined' && currentWorkspaceName) ? currentWorkspaceName : 'Select workspace' %>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="wsDropdown" style="min-width:260px;">
+              <% if (typeof workspacesMenu !== 'undefined' && workspacesMenu && workspacesMenu.length) { %>
+                <% workspacesMenu.forEach(ws => { 
+                     const wid = ws.publicId || ws.sysId || ws.id; 
+                %>
+                  <li>
+                    <a class="dropdown-item text-truncate" href="/w/<%= wid %>/" title="<%= ws.name %>">
+                      <%= ws.name %>
+                    </a>
+                  </li>
+                <% }) %>
+                <li><hr class="dropdown-divider"></li>
+              <% } %>
+              <li><a class="dropdown-item" href="/wizard/workspace">New Workspace</a></li>
+              <li><a class="dropdown-item" href="/workspaces">All Workspaces</a></li>
+            </ul>
+          </li>
+
+          <% if (typeof currentPublicId !== 'undefined' && currentPublicId) { %>
+            <li class="nav-item"><a class="nav-link" href="/w/<%= currentPublicId %>/">Home</a></li>
+            <% if (typeof isWorkspaceAdmin !== 'undefined' && isWorkspaceAdmin) { %>
+              <li class="nav-item"><a class="nav-link" href="/w/<%= currentPublicId %>/users">Users</a></li>
+              <li class="nav-item"><a class="nav-link" href="/w/<%= currentPublicId %>/settings">Settings</a></li>
+            <% } %>
+          <% } %>
+        <% } %>
+      </ul>
+
+      <ul class="navbar-nav">
+        <% if (typeof user !== 'undefined' && user) { 
+             const initials = (user.email || '').replace(/@.*$/, '').slice(0,2).toUpperCase();
+        %>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" id="profileDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <span class="rounded-circle bg-secondary text-white d-inline-flex justify-content-center align-items-center"
+                    style="width:32px;height:32px;font-weight:700;"><%= initials || 'U' %></span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+              <% if (typeof currentPublicId !== 'undefined' && currentPublicId) { %>
+                <li>
+                  <button class="dropdown-item" type="button" id="copyWsLink" data-wid="<%= currentPublicId %>">
+                    Copy workspace link
+                  </button>
+                </li>
+                <li><hr class="dropdown-divider"></li>
+              <% } %>
+              <li><button class="dropdown-item" type="button" id="themeToggle">Toggle Light/Dark</button></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/profile">Profile</a></li>
+              <li><hr class="dropdown-divider"></li>
+             <li><a class="dropdown-item" href="/logout" data-confirm="Log out of your account?">Logout</a></li>
+
+            </ul>
+          </li>
+        <% } else { %>
+          <li class="nav-item"><a class="nav-link" href="/login">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="/register">Register</a></li>
+        <% } %>
+      </ul>
+    </div>
+  </div>
+</nav>

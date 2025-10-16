@@ -1,0 +1,48 @@
+<h2 class="mb-4">Workspace Settings</h2>
+
+<% if (!workspace) { %>
+  <div class="alert alert-warning">No workspace selected.</div>
+  <a href="/workspaces" class="btn btn-primary">Go to Workspaces</a>
+  <% return; %>
+<% } %>
+
+<div class="card mb-4">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Danger Zone</h5>
+    <p class="mb-2">Delete the current workspace. This action is <strong>irreversible</strong>.</p>
+    <p class="mb-4">Type the workspace name to confirm: <strong><%= workspace.name %></strong></p>
+
+    <form method="post"
+          action="/w/<%= currentPublicId %>/settings/delete"
+          class="needs-validation row g-3"
+          novalidate
+          data-confirm="This cannot be undone. Delete this workspace?">
+      <%- include('../partials/csrf') %>
+
+      <div class="col-md-6">
+        <div class="form-floating">
+          <input type="text"
+                 class="form-control"
+                 id="confirmName"
+                 name="confirmName"
+                 placeholder="Workspace name"
+                 required
+                 autocomplete="off">
+          <label for="confirmName">Workspace name</label>
+          <div class="invalid-feedback">Please type the exact workspace name.</div>
+        </div>
+      </div>
+
+      <div class="col-12">
+        <button class="btn btn-danger"
+                id="deleteWorkspaceBtn"
+                type="submit"
+                disabled
+                data-enable-when-filled="#confirmName">
+          Delete Workspace
+        </button>
+        <a href="/w/<%= currentPublicId %>/" class="btn btn-outline-secondary ms-2">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>

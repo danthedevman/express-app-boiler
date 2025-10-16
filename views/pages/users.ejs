@@ -1,0 +1,126 @@
+<h2 class="mb-4 d-flex align-items-center justify-content-between">
+  <span>Users — <%= currentWorkspaceName %></span>
+  <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#inviteModal">Invite User</button>
+</h2>
+
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th style="width:280px;">Role</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const m of members) { %>
+        <tr>
+          <td><%= m.email %></td>
+          <td>
+            <form method="post"
+                  action="/w/<%= currentPublicId %>/users/<%= m._id %>/role"
+                  class="needs-validation d-flex gap-2"
+                  novalidate
+                  data-confirm-role-change
+                  data-current-role="<%= m.role %>">
+              <%- include('../partials/csrf') %>
+              <div class="form-group" style="min-width:180px;">
+                <select name="role" id="role-<%= m._id %>" class="form-select" required>
+                  <option value="member" <%= m.role==='member'?'selected':'' %>>Member</option>
+                  <option value="admin"  <%= m.role==='admin'?'selected':'' %>>Admin</option>
+                </select>
+                <label class="d-none" for="role-<%= m._id %>">Role</label>
+                <div class="invalid-feedback">Select a role.</div>
+              </div>
+              <button class="btn btn-sm btn-outline-secondary align-self-start mt-1" type="submit">Save</button>
+            </form>
+          </td>
+          <td>
+            <% if (m.status==='active') { %>
+              <span class="badge bg-success">Active</span>
+            <% } else { %>
+              <span class="badge bg-secondary">Deactivated</span>
+            <% } %>
+          </td>
+          <td>
+            <div class="d-flex flex-wrap gap-2">
+              <% if (m.status==='active') { %>
+                <form method="post"
+                      action="/w/<%= currentPublicId %>/users/<%= m._id %>/deactivate"
+                      class="needs-validation"
+                      novalidate
+                      data-confirm="Deactivate this user?">
+                  <%- include('../partials/csrf') %>
+                  <button class="btn btn-sm btn-warning" type="submit">Deactivate</button>
+                </form>
+              <% } else { %>
+                <form method="post"
+                      action="/w/<%= currentPublicId %>/users/<%= m._id %>/activate"
+                      class="needs-validation"
+                      novalidate
+                      data-confirm="Activate this user?">
+                  <%- include('../partials/csrf') %>
+                  <button class="btn btn-sm btn-success" type="submit">Activate</button>
+                </form>
+              <% } %>
+              <form method="post"
+                    action="/w/<%= currentPublicId %>/users/<%= m._id %>/delete"
+                    class="needs-validation"
+                    novalidate
+                    data-confirm="Remove this user from the workspace?">
+                <%- include('../partials/csrf') %>
+                <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<!-- Invite modal -->
+<div class="modal fade" id="inviteModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Invite User</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form method="post" action="/w/<%= currentPublicId %>/users/invite" class="needs-validation" novalidate>
+        <div class="modal-body">
+          <%- include('../partials/csrf') %>
+
+          <div class="form-floating mb-3">
+            <input type="email"
+                   class="form-control"
+                   id="invEmail"
+                   name="email"
+                   placeholder="name@example.com"
+                   required>
+            <label for="invEmail">Email</label>
+            <div class="invalid-feedback">Enter a valid email.</div>
+          </div>
+
+          <div class="form-floating">
+            <select name="role" id="invRole" class="form-select" required>
+              <option value="member" selected>Member</option>
+              <option value="admin">Admin</option>
+            </select>
+            <label for="invRole">Role</label>
+            <div class="invalid-feedback">Select a role.</div>
+          </div>
+
+          <p class="small text-muted mt-3 mb-0">An account will be created (or updated) and the user will receive a secure link to set their password.</p>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" type="submit">Invite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

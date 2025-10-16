@@ -1,0 +1,23 @@
+<h2 class="mb-3">Name your workspace</h2>
+<p class="text-muted">You can change this later in settings.</p>
+
+<form method="post" action="/wizard/workspace" class="needs-validation" novalidate>
+  <%- include('../partials/csrf') %>
+
+  <div class="form-floating mb-3">
+    <input type="text"
+           class="form-control <%= fieldError ? 'is-invalid' : '' %>"
+           id="wsName"
+           name="name"
+           placeholder="Acme Inc"
+           value="<%= typeof value !== 'undefined' ? value : '' %>"
+           required>
+    <label for="wsName">Workspace name</label>
+    <div class="invalid-feedback"><%= fieldError || 'Please enter a workspace name.' %></div>
+  </div>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Continue</button>
+    <a class="btn btn-outline-secondary" href="/workspaces" type="button">Cancel</a>
+  </div>
+</form>
